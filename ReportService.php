@@ -184,7 +184,7 @@ class ReportService {
 //
 //	Lookup the hostname in DNS.
 //
-    if (strcmp($serverName, "gw.rocketgate.com") != 0) {
+    if (strcmp($serverName, "gateway.rocketgate.com") != 0) {
       $hostList = array();                      // Create an array
       $hostList[0] = $serverName;               // Use name directly
     } else {
