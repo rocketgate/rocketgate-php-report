@@ -111,7 +111,7 @@ class ReportService {
 //
   function SetProtocol($protocol)
   {
-    $this->rocketGateProtocol = $protocol;	// HTTP, HTTPS, etc.
+    $this->rocketGateProtocol = $protocol;	// HTTPS
   }
 
 
@@ -199,7 +199,7 @@ class ReportService {
         while ($index < $listSize) {            // Loop over all entries
           if (strcmp($hostList[$index], "69.20.127.91") == 0)
             $hostList[$index] = "gateway-16.rocketgate.com";
-          if (strcmp($hostList[$index], "72.32.126.131") == 0)
+          elseif (strcmp($hostList[$index], "72.32.126.131") == 0)
             $hostList[$index] = "gateway-17.rocketgate.com";
           $index++;                             // Look at next in list
         }
@@ -228,8 +228,8 @@ class ReportService {
       $results = $this->PerformCURLTransaction($hostList[$index],
 					       $request,
 					       $response);
-      if ($results == ReportCodes__RESPONSE_SUCCESS) return TRUE;
-      if ($results != ReportCodes__RESPONSE_SYSTEM_ERROR) return FALSE;
+      if ((string) $results === (string) ReportCodes__RESPONSE_SUCCESS) return TRUE;
+      if ((string) $results !== (string) ReportCodes__RESPONSE_SYSTEM_ERROR) return FALSE;
       $index++;					// Try next host in list
     }
     return FALSE;				// Transaction failed
@@ -306,12 +306,6 @@ class ReportService {
     curl_setopt($handle, CURLOPT_TIMEOUT, $readTimeout);
 
 //
-//	Setup verification for SSL connections.
-//
-    curl_setopt($handle, CURLOPT_SSL_VERIFYPEER, FALSE);
-    curl_setopt($handle, CURLOPT_SSL_VERIFYHOST, FALSE);
-
-//
 //	Setup the call to the URL.
 //
     curl_setopt($handle, CURLOPT_POST, TRUE);
@@ -319,7 +313,7 @@ class ReportService {
     curl_setopt($handle, CURLOPT_RETURNTRANSFER, TRUE);
     curl_setopt($handle, CURLOPT_URL, $url);
     curl_setopt($handle, CURLOPT_FAILONERROR, TRUE);
-    curl_setopt($handle, CURLOPT_USERAGENT, "RG PHP Report Client PR2.0");
+    curl_setopt($handle, CURLOPT_USERAGENT, "RG PHP Report Client PR2.1");
     curl_setopt ($handle, CURLOPT_HTTPHEADER, Array("Content-Type: text/xml"));
 
 //
