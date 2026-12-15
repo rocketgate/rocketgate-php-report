@@ -46,7 +46,7 @@ class ReportRequest extends ReportParameterList {
 //	Initialize the request list.
 //
     ReportParameterList::__construct();
-    $this->Set(ReportRequest::VERSION_INDICATOR(), "PR2.0");
+    $this->Set(ReportRequest::VERSION_INDICATOR(), "PR2.1");
   }
 
 

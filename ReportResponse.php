@@ -75,8 +75,12 @@ class ReportResponse extends ReportParameterList {
 //
 //	Turn the string into an XML document.
 //
-    $doc = new DOMDocument();			// Empty document
-    $doc->loadXML($xmlString);			// Load from XML
+    $doc = new DOMDocument();
+    if ($xmlString === "" || !$doc->loadXML($xmlString, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING) ||
+        $doc->doctype !== NULL) {
+      $this->SetResults(ReportCodes__RESPONSE_REQUEST_ERROR, ReportCodes__REASON_XML_ERROR);
+      return;
+    }
 
 //
 //	Get all of the top-level nodes.
